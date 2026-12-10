@@ -1,0 +1,77 @@
+<header>
+  <h1>LeaveFlow</h1>
+  <label>
+    Acting as
+    <select (change)="switchTo($any($event.target).value)">
+      @for (e of employees(); track e.id) {
+        <option [value]="e.id" [selected]="e.id === actorId()">{{ e.name }}</option>
+      }
+    </select>
+  </label>
+</header>
+
+@if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+
+<h2>{{ actor()?.name }}: balance for {{ year }}</h2>
+<section class="balance" aria-label="Leave balance">
+  @for (b of balance(); track b.type) {
+    <div class="card">
+      <strong>{{ b.remaining }}</strong>
+      <span>{{ b.type }} days left</span>
+      <small>{{ b.used }} used · {{ b.pending }} pending · {{ b.allowance }} a year</small>
+    </div>
+  }
+</section>
+
+<section>
+  <h2>New request</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Type
+      <select formControlName="type">
+        @for (t of types; track t) { <option [value]="t">{{ t }}</option> }
+      </select>
+    </label>
+    <label>From <input type="date" formControlName="start" /></label>
+    <label>To <input type="date" formControlName="end" /></label>
+    <label class="wide">Reason <input formControlName="reason" maxlength="500" /></label>
+    <button type="submit" [disabled]="form.invalid">Submit</button>
+  </form>
+</section>
+
+@if (isManager()) {
+  <section>
+    <h2>Waiting for your decision ({{ toDecide().length }})</h2>
+    @for (r of toDecide(); track r.id) {
+      <div class="row">
+        <span>{{ r.employeeName }} · {{ r.type }} · {{ r.start }} to {{ r.end }} ({{ r.workingDays }} days)</span>
+        <span class="actions">
+          <button (click)="approve(r)">Approve</button>
+          <button class="ghost" (click)="reject(r)">Reject</button>
+        </span>
+      </div>
+    } @empty {
+      <p class="muted">Nothing to decide.</p>
+    }
+  </section>
+}
+
+<section>
+  <h2>My requests</h2>
+  @for (r of mine(); track r.id) {
+    <div class="row">
+      <span>#{{ r.id }} · {{ r.type }} · {{ r.start }} to {{ r.end }} ({{ r.workingDays }} days)
+        @if (r.decisionNote) { <em>“{{ r.decisionNote }}”</em> }
+      </span>
+      <span class="actions">
+        <span class="pill" [class]="r.status.toLowerCase()">{{ r.status }}</span>
+        @if (r.status === 'Pending' || r.status === 'Approved') {
+          <button class="ghost" (click)="cancel(r)">Cancel</button>
+        }
+      </span>
+    </div>
+  } @empty {
+    <p class="muted">No requests yet.</p>
+  }
+</section>

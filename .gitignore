@@ -1,0 +1,13 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+.vs/
+.idea/
+*.user
+TestResults/
+web/node_modules/
+web/dist/
+web/.angular/
+.DS_Store

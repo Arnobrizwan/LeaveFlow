@@ -1,0 +1,20 @@
+:host { display: block; max-width: 860px; margin: 0 auto; padding: 24px; font-family: system-ui, sans-serif; color: #1c1a17; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e3dccf; padding-bottom: 12px; }
+h1 { margin: 0; font-size: 22px; }
+h2 { font-size: 16px; margin: 24px 0 10px; }
+.balance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.card { border: 1px solid #e3dccf; border-radius: 10px; padding: 12px; display: grid; gap: 2px; }
+.card strong { font-size: 26px; }
+.card small, .muted { color: #6b6258; }
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; }
+form .wide { grid-column: span 2; }
+label { display: grid; gap: 4px; font-size: 13px; }
+input, select { padding: 7px 8px; border: 1px solid #cfc6b8; border-radius: 6px; font: inherit; }
+button { padding: 7px 12px; border-radius: 6px; border: 1px solid #8a3b1e; background: #8a3b1e; color: #fff; cursor: pointer; font: inherit; }
+button.ghost { background: transparent; color: #8a3b1e; }
+button:disabled { opacity: .5; cursor: default; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #efe9df; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.pill { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eee; }
+.pill.approved { background: #dff0e2; } .pill.rejected { background: #f6dddd; } .pill.pending { background: #fbefd5; }
+.error { background: #f6dddd; padding: 8px 12px; border-radius: 6px; }
